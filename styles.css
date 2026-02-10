@@ -201,11 +201,9 @@ cite {
   background: var(--primary);
   color: white;
   padding: 12px 25px;
-  border: none;
   border-radius: 4px;
   font-size: 16px;
   font-weight: bold;
-  cursor: pointer;
   width: 100%;
 }
 
@@ -365,11 +363,63 @@ footer {
   border-radius: 3px;
 }
 
-.nav-list a {
-  transition: all 0.3s ease;
-}
-
 .nav-list a:hover {
   transform: translateY(-2px);
   box-shadow: 0 2px 8px rgba(78, 205, 196, 0.4);
+}
+
+/* Стили для динамических отзывов (Лаба 5) */
+.review-card {
+  border-bottom: 1px solid #eee;
+  padding: 15px 0;
+  margin-bottom: 15px;
+}
+
+.review-card:last-child {
+  border-bottom: none;
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.review-date {
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.review-actions {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+.review-actions button {
+  border: none;
+  padding: 5px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.edit-btn {
+  background-color: var(--accent);
+  color: var(--dark);
+}
+
+.edit-btn:hover {
+  background-color: #3abcb3;
+}
+
+.delete-btn {
+  background-color: var(--secondary);
+  color: white;
+}
+
+.delete-btn:hover {
+  background-color: #ff5252;
 }
