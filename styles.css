@@ -368,7 +368,6 @@ footer {
   box-shadow: 0 2px 8px rgba(78, 205, 196, 0.4);
 }
 
-/* Стили для динамических отзывов для лабы 5 */
 .review-card {
   border-bottom: 1px solid #eee;
   padding: 15px 0;
@@ -424,7 +423,6 @@ footer {
   background-color: #ff5252;
 }
 
-/* Стили для лабы 6 */
 .loader {
   border: 5px solid #f3f3f3;
   border-top: 5px solid var(--accent);

@@ -12,11 +12,10 @@ document.addEventListener("DOMContentLoaded", () => {
     errorMsg.style.display = "none";
     preloader.style.display = "block";
 
-    // Случайный postId от 1 до 100 для фильтрации на сервере
     const randomPostId = Math.floor(Math.random() * 100) + 1;
     const url = `https://jsonplaceholder.typicode.com/comments?postId=${randomPostId}&_limit=3`;
 
-    delay(800) // Чуть увеличил задержку, чтобы насладиться спиннером
+    delay(800)
       .then(() => fetch(url))
       .then(async (response) => {
         if (!response.ok) {
@@ -38,7 +37,6 @@ document.addEventListener("DOMContentLoaded", () => {
       .catch((error) => {
         console.error("Ошибка Fetch:", error);
         let message = error.message;
-        // Если ошибка сетевая (например, нет VPN), браузер кидает TypeError с общим текстом.
         if (error.name === "TypeError" && message.includes("fetch")) {
           message =
             "Сетевая ошибка. Проверьте подключение к интернету или VPN.";

@@ -34,8 +34,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     saveReview(reviewData);
     reviewForm.reset();
-    resetFormMode(); // Возвращаем форму в режим "Добавление"
-    loadReviews(); // Перерисовываем список
+    resetFormMode();
+    loadReviews();
   });
 
   function validateReview(name, text) {
@@ -70,14 +70,13 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function loadReviews() {
-    reviewsContainer.innerHTML = ""; // Очищаем контейнер
+    reviewsContainer.innerHTML = "";
     const reviews = getReviewsFromLS();
 
     if (reviews.length === 0) {
       noReviewsMsg.style.display = "block";
     } else {
       noReviewsMsg.style.display = "none";
-      // Отрисовываем каждый отзыв
       reviews.forEach((review) => {
         const clone = reviewTemplate.content.cloneNode(true);
 
@@ -85,7 +84,6 @@ document.addEventListener("DOMContentLoaded", () => {
         clone.querySelector(".review-content").textContent = review.text;
         clone.querySelector(".review-date").textContent = review.date;
 
-        // Навешиваем события на кнопки внутри клона
         const deleteBtn = clone.querySelector(".delete-btn");
         deleteBtn.addEventListener("click", () => deleteReview(review.id));
 
@@ -111,7 +109,6 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("review-text").value = review.text;
     document.getElementById("review-id").value = review.id;
 
-    // Меняем интерфейс формы
     submitBtn.textContent = "Сохранить изменения";
 
     reviewForm.scrollIntoView({ behavior: "smooth" });
